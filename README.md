@@ -11,6 +11,7 @@ The maximum weighted matching algorithm finds a matching in a graph with the max
 - **Maximum weighted matching**: Finds a matching with maximum total weight
 - **Maximum cardinality**: Can also find a matching with maximum number of edges
 - **Negative weights support**: Algorithm works correctly with negative edge weights
+- **128-bit weights**: Room for weights that pack several criteria into one number
 - **Debug mode**: Ability to enable detailed algorithm execution output
 
 ## Installation
@@ -34,10 +35,10 @@ import (
 func main() {
     // Create graph with edges
     edges := []mwm.GraphEdge{
-        {Node1: 0, Node2: 1, Weight: 10},
-        {Node1: 1, Node2: 2, Weight: 11},
-        {Node1: 2, Node2: 3, Weight: 12},
-        {Node1: 0, Node2: 3, Weight: 13},
+        {Node1: 0, Node2: 1, Weight: mwm.NewWeight(10)},
+        {Node1: 1, Node2: 2, Weight: mwm.NewWeight(11)},
+        {Node1: 2, Node2: 3, Weight: mwm.NewWeight(12)},
+        {Node1: 0, Node2: 3, Weight: mwm.NewWeight(13)},
     }
     
     // Create algorithm instance
@@ -74,7 +75,7 @@ result := matcher.MaxWeightMatching(edges, false)
 type GraphEdge struct {
     Node1  int64  // First vertex
     Node2  int64  // Second vertex  
-    Weight int64  // Edge weight
+    Weight Weight // Edge weight (signed 128-bit; see NewWeight)
 }
 ```
 

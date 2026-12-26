@@ -60,7 +60,7 @@ func Test10(t *testing.T) {
 func Test11(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 0, Node2: 1, Weight: 1},
+		{Node1: 0, Node2: 1, Weight: NewWeight(1)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println(weightMatchList)
@@ -73,8 +73,8 @@ func Test11(t *testing.T) {
 func Test12(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 1, Node2: 2, Weight: 10},
-		{Node1: 2, Node2: 3, Weight: 11},
+		{Node1: 1, Node2: 2, Weight: NewWeight(10)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(11)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println(weightMatchList)
@@ -87,9 +87,9 @@ func Test12(t *testing.T) {
 func Test13(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 1, Node2: 2, Weight: 5},
-		{Node1: 2, Node2: 3, Weight: 11},
-		{Node1: 3, Node2: 4, Weight: 5},
+		{Node1: 1, Node2: 2, Weight: NewWeight(5)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(11)},
+		{Node1: 3, Node2: 4, Weight: NewWeight(5)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println(weightMatchList)
@@ -102,9 +102,9 @@ func Test13(t *testing.T) {
 func Test14Maxcard(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 1, Node2: 2, Weight: 5},
-		{Node1: 2, Node2: 3, Weight: 11},
-		{Node1: 3, Node2: 4, Weight: 5},
+		{Node1: 1, Node2: 2, Weight: NewWeight(5)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(11)},
+		{Node1: 3, Node2: 4, Weight: NewWeight(5)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, true)
 	fmt.Println(weightMatchList)
@@ -117,11 +117,11 @@ func Test14Maxcard(t *testing.T) {
 func Test16Negative(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 1, Node2: 2, Weight: 2},
-		{Node1: 1, Node2: 3, Weight: -2},
-		{Node1: 2, Node2: 3, Weight: 1},
-		{Node1: 2, Node2: 4, Weight: -1},
-		{Node1: 3, Node2: 4, Weight: -6},
+		{Node1: 1, Node2: 2, Weight: NewWeight(2)},
+		{Node1: 1, Node2: 3, Weight: NewWeight(-2)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(1)},
+		{Node1: 2, Node2: 4, Weight: NewWeight(-1)},
+		{Node1: 3, Node2: 4, Weight: NewWeight(-6)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println(weightMatchList)
@@ -134,11 +134,11 @@ func Test16Negative(t *testing.T) {
 func Test16NegativeMaxcard(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 1, Node2: 2, Weight: 2},
-		{Node1: 1, Node2: 3, Weight: -2},
-		{Node1: 2, Node2: 3, Weight: 1},
-		{Node1: 2, Node2: 4, Weight: -1},
-		{Node1: 3, Node2: 4, Weight: -6},
+		{Node1: 1, Node2: 2, Weight: NewWeight(2)},
+		{Node1: 1, Node2: 3, Weight: NewWeight(-2)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(1)},
+		{Node1: 2, Node2: 4, Weight: NewWeight(-1)},
+		{Node1: 3, Node2: 4, Weight: NewWeight(-6)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, true)
 	fmt.Println(weightMatchList)
@@ -151,10 +151,10 @@ func Test16NegativeMaxcard(t *testing.T) {
 func Test20SBlossom1(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 1, Node2: 2, Weight: 8},
-		{Node1: 1, Node2: 3, Weight: 9},
-		{Node1: 2, Node2: 3, Weight: 10},
-		{Node1: 3, Node2: 4, Weight: 7},
+		{Node1: 1, Node2: 2, Weight: NewWeight(8)},
+		{Node1: 1, Node2: 3, Weight: NewWeight(9)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(10)},
+		{Node1: 3, Node2: 4, Weight: NewWeight(7)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println(weightMatchList)
@@ -167,12 +167,12 @@ func Test20SBlossom1(t *testing.T) {
 func Test20SBlossom2(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 1, Node2: 2, Weight: 8},
-		{Node1: 1, Node2: 3, Weight: 9},
-		{Node1: 2, Node2: 3, Weight: 10},
-		{Node1: 3, Node2: 4, Weight: 7},
-		{Node1: 1, Node2: 6, Weight: 5},
-		{Node1: 4, Node2: 5, Weight: 6},
+		{Node1: 1, Node2: 2, Weight: NewWeight(8)},
+		{Node1: 1, Node2: 3, Weight: NewWeight(9)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(10)},
+		{Node1: 3, Node2: 4, Weight: NewWeight(7)},
+		{Node1: 1, Node2: 6, Weight: NewWeight(5)},
+		{Node1: 4, Node2: 5, Weight: NewWeight(6)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println(weightMatchList)
@@ -185,12 +185,12 @@ func Test20SBlossom2(t *testing.T) {
 func Test21TBlossom1(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 1, Node2: 2, Weight: 9},
-		{Node1: 1, Node2: 3, Weight: 8},
-		{Node1: 2, Node2: 3, Weight: 10},
-		{Node1: 1, Node2: 4, Weight: 5},
-		{Node1: 4, Node2: 5, Weight: 4},
-		{Node1: 1, Node2: 6, Weight: 3},
+		{Node1: 1, Node2: 2, Weight: NewWeight(9)},
+		{Node1: 1, Node2: 3, Weight: NewWeight(8)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(10)},
+		{Node1: 1, Node2: 4, Weight: NewWeight(5)},
+		{Node1: 4, Node2: 5, Weight: NewWeight(4)},
+		{Node1: 1, Node2: 6, Weight: NewWeight(3)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println(weightMatchList)
@@ -203,12 +203,12 @@ func Test21TBlossom1(t *testing.T) {
 func Test21TBlossom2(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 1, Node2: 2, Weight: 9},
-		{Node1: 1, Node2: 3, Weight: 8},
-		{Node1: 2, Node2: 3, Weight: 10},
-		{Node1: 1, Node2: 4, Weight: 5},
-		{Node1: 4, Node2: 5, Weight: 4},
-		{Node1: 1, Node2: 6, Weight: 4},
+		{Node1: 1, Node2: 2, Weight: NewWeight(9)},
+		{Node1: 1, Node2: 3, Weight: NewWeight(8)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(10)},
+		{Node1: 1, Node2: 4, Weight: NewWeight(5)},
+		{Node1: 4, Node2: 5, Weight: NewWeight(4)},
+		{Node1: 1, Node2: 6, Weight: NewWeight(4)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println(weightMatchList)
@@ -221,12 +221,12 @@ func Test21TBlossom2(t *testing.T) {
 func Test21TBlossom3(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 1, Node2: 2, Weight: 9},
-		{Node1: 1, Node2: 3, Weight: 8},
-		{Node1: 2, Node2: 3, Weight: 10},
-		{Node1: 1, Node2: 4, Weight: 5},
-		{Node1: 4, Node2: 5, Weight: 4},
-		{Node1: 3, Node2: 6, Weight: 4},
+		{Node1: 1, Node2: 2, Weight: NewWeight(9)},
+		{Node1: 1, Node2: 3, Weight: NewWeight(8)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(10)},
+		{Node1: 1, Node2: 4, Weight: NewWeight(5)},
+		{Node1: 4, Node2: 5, Weight: NewWeight(4)},
+		{Node1: 3, Node2: 6, Weight: NewWeight(4)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println(weightMatchList)
@@ -239,13 +239,13 @@ func Test21TBlossom3(t *testing.T) {
 func Test22SNest(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 1, Node2: 2, Weight: 9},
-		{Node1: 1, Node2: 3, Weight: 9},
-		{Node1: 2, Node2: 3, Weight: 10},
-		{Node1: 2, Node2: 4, Weight: 8},
-		{Node1: 3, Node2: 5, Weight: 8},
-		{Node1: 4, Node2: 5, Weight: 10},
-		{Node1: 5, Node2: 6, Weight: 6},
+		{Node1: 1, Node2: 2, Weight: NewWeight(9)},
+		{Node1: 1, Node2: 3, Weight: NewWeight(9)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(10)},
+		{Node1: 2, Node2: 4, Weight: NewWeight(8)},
+		{Node1: 3, Node2: 5, Weight: NewWeight(8)},
+		{Node1: 4, Node2: 5, Weight: NewWeight(10)},
+		{Node1: 5, Node2: 6, Weight: NewWeight(6)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println(weightMatchList)
@@ -258,15 +258,15 @@ func Test22SNest(t *testing.T) {
 func Test23SRelabelNest(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 1, Node2: 2, Weight: 10},
-		{Node1: 1, Node2: 7, Weight: 10},
-		{Node1: 2, Node2: 3, Weight: 12},
-		{Node1: 3, Node2: 4, Weight: 20},
-		{Node1: 3, Node2: 5, Weight: 20},
-		{Node1: 4, Node2: 5, Weight: 25},
-		{Node1: 5, Node2: 6, Weight: 10},
-		{Node1: 6, Node2: 7, Weight: 10},
-		{Node1: 7, Node2: 8, Weight: 8},
+		{Node1: 1, Node2: 2, Weight: NewWeight(10)},
+		{Node1: 1, Node2: 7, Weight: NewWeight(10)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(12)},
+		{Node1: 3, Node2: 4, Weight: NewWeight(20)},
+		{Node1: 3, Node2: 5, Weight: NewWeight(20)},
+		{Node1: 4, Node2: 5, Weight: NewWeight(25)},
+		{Node1: 5, Node2: 6, Weight: NewWeight(10)},
+		{Node1: 6, Node2: 7, Weight: NewWeight(10)},
+		{Node1: 7, Node2: 8, Weight: NewWeight(8)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println(weightMatchList)
@@ -279,16 +279,16 @@ func Test23SRelabelNest(t *testing.T) {
 func Test24SNestExpand(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 1, Node2: 2, Weight: 8},
-		{Node1: 1, Node2: 3, Weight: 8},
-		{Node1: 2, Node2: 3, Weight: 10},
-		{Node1: 2, Node2: 4, Weight: 12},
-		{Node1: 3, Node2: 5, Weight: 12},
-		{Node1: 4, Node2: 5, Weight: 14},
-		{Node1: 4, Node2: 6, Weight: 12},
-		{Node1: 5, Node2: 7, Weight: 12},
-		{Node1: 6, Node2: 7, Weight: 14},
-		{Node1: 7, Node2: 8, Weight: 12},
+		{Node1: 1, Node2: 2, Weight: NewWeight(8)},
+		{Node1: 1, Node2: 3, Weight: NewWeight(8)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(10)},
+		{Node1: 2, Node2: 4, Weight: NewWeight(12)},
+		{Node1: 3, Node2: 5, Weight: NewWeight(12)},
+		{Node1: 4, Node2: 5, Weight: NewWeight(14)},
+		{Node1: 4, Node2: 6, Weight: NewWeight(12)},
+		{Node1: 5, Node2: 7, Weight: NewWeight(12)},
+		{Node1: 6, Node2: 7, Weight: NewWeight(14)},
+		{Node1: 7, Node2: 8, Weight: NewWeight(12)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println(weightMatchList)
@@ -301,14 +301,14 @@ func Test24SNestExpand(t *testing.T) {
 func Test25STExpand(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 1, Node2: 2, Weight: 23},
-		{Node1: 1, Node2: 5, Weight: 22},
-		{Node1: 1, Node2: 6, Weight: 15},
-		{Node1: 2, Node2: 3, Weight: 25},
-		{Node1: 3, Node2: 4, Weight: 22},
-		{Node1: 4, Node2: 5, Weight: 25},
-		{Node1: 4, Node2: 8, Weight: 14},
-		{Node1: 5, Node2: 7, Weight: 13},
+		{Node1: 1, Node2: 2, Weight: NewWeight(23)},
+		{Node1: 1, Node2: 5, Weight: NewWeight(22)},
+		{Node1: 1, Node2: 6, Weight: NewWeight(15)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(25)},
+		{Node1: 3, Node2: 4, Weight: NewWeight(22)},
+		{Node1: 4, Node2: 5, Weight: NewWeight(25)},
+		{Node1: 4, Node2: 8, Weight: NewWeight(14)},
+		{Node1: 5, Node2: 7, Weight: NewWeight(13)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println(weightMatchList)
@@ -321,15 +321,15 @@ func Test25STExpand(t *testing.T) {
 func Test26SNestTExpand(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 1, Node2: 2, Weight: 19},
-		{Node1: 1, Node2: 3, Weight: 20},
-		{Node1: 1, Node2: 8, Weight: 8},
-		{Node1: 2, Node2: 3, Weight: 25},
-		{Node1: 2, Node2: 4, Weight: 18},
-		{Node1: 3, Node2: 5, Weight: 18},
-		{Node1: 4, Node2: 5, Weight: 13},
-		{Node1: 4, Node2: 7, Weight: 7},
-		{Node1: 5, Node2: 6, Weight: 7},
+		{Node1: 1, Node2: 2, Weight: NewWeight(19)},
+		{Node1: 1, Node2: 3, Weight: NewWeight(20)},
+		{Node1: 1, Node2: 8, Weight: NewWeight(8)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(25)},
+		{Node1: 2, Node2: 4, Weight: NewWeight(18)},
+		{Node1: 3, Node2: 5, Weight: NewWeight(18)},
+		{Node1: 4, Node2: 5, Weight: NewWeight(13)},
+		{Node1: 4, Node2: 7, Weight: NewWeight(7)},
+		{Node1: 5, Node2: 6, Weight: NewWeight(7)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println(weightMatchList)
@@ -342,16 +342,16 @@ func Test26SNestTExpand(t *testing.T) {
 func Test30TNastyExpand(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 1, Node2: 2, Weight: 45},
-		{Node1: 1, Node2: 5, Weight: 45},
-		{Node1: 2, Node2: 3, Weight: 50},
-		{Node1: 3, Node2: 4, Weight: 45},
-		{Node1: 4, Node2: 5, Weight: 50},
-		{Node1: 1, Node2: 6, Weight: 30},
-		{Node1: 3, Node2: 9, Weight: 35},
-		{Node1: 4, Node2: 8, Weight: 35},
-		{Node1: 5, Node2: 7, Weight: 26},
-		{Node1: 9, Node2: 10, Weight: 5},
+		{Node1: 1, Node2: 2, Weight: NewWeight(45)},
+		{Node1: 1, Node2: 5, Weight: NewWeight(45)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(50)},
+		{Node1: 3, Node2: 4, Weight: NewWeight(45)},
+		{Node1: 4, Node2: 5, Weight: NewWeight(50)},
+		{Node1: 1, Node2: 6, Weight: NewWeight(30)},
+		{Node1: 3, Node2: 9, Weight: NewWeight(35)},
+		{Node1: 4, Node2: 8, Weight: NewWeight(35)},
+		{Node1: 5, Node2: 7, Weight: NewWeight(26)},
+		{Node1: 9, Node2: 10, Weight: NewWeight(5)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println(weightMatchList)
@@ -364,16 +364,16 @@ func Test30TNastyExpand(t *testing.T) {
 func Test31TNasty2Expand(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 1, Node2: 2, Weight: 45},
-		{Node1: 1, Node2: 5, Weight: 45},
-		{Node1: 2, Node2: 3, Weight: 50},
-		{Node1: 3, Node2: 4, Weight: 45},
-		{Node1: 4, Node2: 5, Weight: 50},
-		{Node1: 1, Node2: 6, Weight: 30},
-		{Node1: 3, Node2: 9, Weight: 35},
-		{Node1: 4, Node2: 8, Weight: 26},
-		{Node1: 5, Node2: 7, Weight: 40},
-		{Node1: 9, Node2: 10, Weight: 5},
+		{Node1: 1, Node2: 2, Weight: NewWeight(45)},
+		{Node1: 1, Node2: 5, Weight: NewWeight(45)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(50)},
+		{Node1: 3, Node2: 4, Weight: NewWeight(45)},
+		{Node1: 4, Node2: 5, Weight: NewWeight(50)},
+		{Node1: 1, Node2: 6, Weight: NewWeight(30)},
+		{Node1: 3, Node2: 9, Weight: NewWeight(35)},
+		{Node1: 4, Node2: 8, Weight: NewWeight(26)},
+		{Node1: 5, Node2: 7, Weight: NewWeight(40)},
+		{Node1: 9, Node2: 10, Weight: NewWeight(5)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println(weightMatchList)
@@ -386,16 +386,16 @@ func Test31TNasty2Expand(t *testing.T) {
 func Test32TExpandLeastslack(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 1, Node2: 2, Weight: 45},
-		{Node1: 1, Node2: 5, Weight: 45},
-		{Node1: 2, Node2: 3, Weight: 50},
-		{Node1: 3, Node2: 4, Weight: 45},
-		{Node1: 4, Node2: 5, Weight: 50},
-		{Node1: 1, Node2: 6, Weight: 30},
-		{Node1: 3, Node2: 9, Weight: 35},
-		{Node1: 4, Node2: 8, Weight: 28},
-		{Node1: 5, Node2: 7, Weight: 26},
-		{Node1: 9, Node2: 10, Weight: 5},
+		{Node1: 1, Node2: 2, Weight: NewWeight(45)},
+		{Node1: 1, Node2: 5, Weight: NewWeight(45)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(50)},
+		{Node1: 3, Node2: 4, Weight: NewWeight(45)},
+		{Node1: 4, Node2: 5, Weight: NewWeight(50)},
+		{Node1: 1, Node2: 6, Weight: NewWeight(30)},
+		{Node1: 3, Node2: 9, Weight: NewWeight(35)},
+		{Node1: 4, Node2: 8, Weight: NewWeight(28)},
+		{Node1: 5, Node2: 7, Weight: NewWeight(26)},
+		{Node1: 9, Node2: 10, Weight: NewWeight(5)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println(weightMatchList)
@@ -408,19 +408,19 @@ func Test32TExpandLeastslack(t *testing.T) {
 func Test33NestTNastyExpand(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 1, Node2: 2, Weight: 45},
-		{Node1: 1, Node2: 7, Weight: 45},
-		{Node1: 2, Node2: 3, Weight: 50},
-		{Node1: 3, Node2: 4, Weight: 45},
-		{Node1: 4, Node2: 5, Weight: 95},
-		{Node1: 4, Node2: 6, Weight: 94},
-		{Node1: 5, Node2: 6, Weight: 94},
-		{Node1: 6, Node2: 7, Weight: 50},
-		{Node1: 1, Node2: 8, Weight: 30},
-		{Node1: 3, Node2: 11, Weight: 35},
-		{Node1: 5, Node2: 9, Weight: 36},
-		{Node1: 7, Node2: 10, Weight: 26},
-		{Node1: 11, Node2: 12, Weight: 5},
+		{Node1: 1, Node2: 2, Weight: NewWeight(45)},
+		{Node1: 1, Node2: 7, Weight: NewWeight(45)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(50)},
+		{Node1: 3, Node2: 4, Weight: NewWeight(45)},
+		{Node1: 4, Node2: 5, Weight: NewWeight(95)},
+		{Node1: 4, Node2: 6, Weight: NewWeight(94)},
+		{Node1: 5, Node2: 6, Weight: NewWeight(94)},
+		{Node1: 6, Node2: 7, Weight: NewWeight(50)},
+		{Node1: 1, Node2: 8, Weight: NewWeight(30)},
+		{Node1: 3, Node2: 11, Weight: NewWeight(35)},
+		{Node1: 5, Node2: 9, Weight: NewWeight(36)},
+		{Node1: 7, Node2: 10, Weight: NewWeight(26)},
+		{Node1: 11, Node2: 12, Weight: NewWeight(5)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println(weightMatchList)
@@ -433,17 +433,17 @@ func Test33NestTNastyExpand(t *testing.T) {
 func Test34NestRelabelExpand(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 1, Node2: 2, Weight: 40},
-		{Node1: 1, Node2: 3, Weight: 40},
-		{Node1: 2, Node2: 3, Weight: 60},
-		{Node1: 2, Node2: 4, Weight: 55},
-		{Node1: 3, Node2: 5, Weight: 55},
-		{Node1: 4, Node2: 5, Weight: 50},
-		{Node1: 1, Node2: 8, Weight: 15},
-		{Node1: 5, Node2: 7, Weight: 30},
-		{Node1: 7, Node2: 6, Weight: 10},
-		{Node1: 8, Node2: 10, Weight: 10},
-		{Node1: 4, Node2: 9, Weight: 30},
+		{Node1: 1, Node2: 2, Weight: NewWeight(40)},
+		{Node1: 1, Node2: 3, Weight: NewWeight(40)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(60)},
+		{Node1: 2, Node2: 4, Weight: NewWeight(55)},
+		{Node1: 3, Node2: 5, Weight: NewWeight(55)},
+		{Node1: 4, Node2: 5, Weight: NewWeight(50)},
+		{Node1: 1, Node2: 8, Weight: NewWeight(15)},
+		{Node1: 5, Node2: 7, Weight: NewWeight(30)},
+		{Node1: 7, Node2: 6, Weight: NewWeight(10)},
+		{Node1: 8, Node2: 10, Weight: NewWeight(10)},
+		{Node1: 4, Node2: 9, Weight: NewWeight(30)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println(weightMatchList)
@@ -457,11 +457,11 @@ func Test34NestRelabelExpand(t *testing.T) {
 func TestStarGraph(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 0, Node2: 1, Weight: 10},
-		{Node1: 0, Node2: 2, Weight: 20},
-		{Node1: 0, Node2: 3, Weight: 30},
-		{Node1: 0, Node2: 4, Weight: 40},
-		{Node1: 0, Node2: 5, Weight: 50},
+		{Node1: 0, Node2: 1, Weight: NewWeight(10)},
+		{Node1: 0, Node2: 2, Weight: NewWeight(20)},
+		{Node1: 0, Node2: 3, Weight: NewWeight(30)},
+		{Node1: 0, Node2: 4, Weight: NewWeight(40)},
+		{Node1: 0, Node2: 5, Weight: NewWeight(50)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println("Star graph:", weightMatchList)
@@ -476,12 +476,12 @@ func TestStarGraph(t *testing.T) {
 func TestCompleteGraph4(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 0, Node2: 1, Weight: 1},
-		{Node1: 0, Node2: 2, Weight: 2},
-		{Node1: 0, Node2: 3, Weight: 3},
-		{Node1: 1, Node2: 2, Weight: 4},
-		{Node1: 1, Node2: 3, Weight: 5},
-		{Node1: 2, Node2: 3, Weight: 6},
+		{Node1: 0, Node2: 1, Weight: NewWeight(1)},
+		{Node1: 0, Node2: 2, Weight: NewWeight(2)},
+		{Node1: 0, Node2: 3, Weight: NewWeight(3)},
+		{Node1: 1, Node2: 2, Weight: NewWeight(4)},
+		{Node1: 1, Node2: 3, Weight: NewWeight(5)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(6)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println("Complete graph 4:", weightMatchList)
@@ -496,12 +496,12 @@ func TestCompleteGraph4(t *testing.T) {
 func TestCycleGraph6(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 0, Node2: 1, Weight: 10},
-		{Node1: 1, Node2: 2, Weight: 15},
-		{Node1: 2, Node2: 3, Weight: 20},
-		{Node1: 3, Node2: 4, Weight: 25},
-		{Node1: 4, Node2: 5, Weight: 30},
-		{Node1: 5, Node2: 0, Weight: 5},
+		{Node1: 0, Node2: 1, Weight: NewWeight(10)},
+		{Node1: 1, Node2: 2, Weight: NewWeight(15)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(20)},
+		{Node1: 3, Node2: 4, Weight: NewWeight(25)},
+		{Node1: 4, Node2: 5, Weight: NewWeight(30)},
+		{Node1: 5, Node2: 0, Weight: NewWeight(5)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println("Cycle graph 6:", weightMatchList)
@@ -517,13 +517,13 @@ func TestDisconnectedComponents(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
 		// First component: triangle
-		{Node1: 0, Node2: 1, Weight: 10},
-		{Node1: 1, Node2: 2, Weight: 20},
-		{Node1: 0, Node2: 2, Weight: 15},
+		{Node1: 0, Node2: 1, Weight: NewWeight(10)},
+		{Node1: 1, Node2: 2, Weight: NewWeight(20)},
+		{Node1: 0, Node2: 2, Weight: NewWeight(15)},
 		// Second component: simple edge
-		{Node1: 3, Node2: 4, Weight: 30},
+		{Node1: 3, Node2: 4, Weight: NewWeight(30)},
 		// Third component: another edge
-		{Node1: 5, Node2: 6, Weight: 25},
+		{Node1: 5, Node2: 6, Weight: NewWeight(25)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println("Disconnected components:", weightMatchList)
@@ -537,12 +537,12 @@ func TestDisconnectedComponents(t *testing.T) {
 func TestEqualWeights(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 0, Node2: 1, Weight: 5},
-		{Node1: 1, Node2: 2, Weight: 5},
-		{Node1: 2, Node2: 3, Weight: 5},
-		{Node1: 3, Node2: 0, Weight: 5},
-		{Node1: 0, Node2: 2, Weight: 5},
-		{Node1: 1, Node2: 3, Weight: 5},
+		{Node1: 0, Node2: 1, Weight: NewWeight(5)},
+		{Node1: 1, Node2: 2, Weight: NewWeight(5)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(5)},
+		{Node1: 3, Node2: 0, Weight: NewWeight(5)},
+		{Node1: 0, Node2: 2, Weight: NewWeight(5)},
+		{Node1: 1, Node2: 3, Weight: NewWeight(5)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println("Equal weights:", weightMatchList)
@@ -562,9 +562,9 @@ func TestEqualWeights(t *testing.T) {
 func TestZeroWeights(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 0, Node2: 1, Weight: 0},
-		{Node1: 1, Node2: 2, Weight: 0},
-		{Node1: 2, Node2: 3, Weight: 0},
+		{Node1: 0, Node2: 1, Weight: NewWeight(0)},
+		{Node1: 1, Node2: 2, Weight: NewWeight(0)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(0)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println("Zero weights:", weightMatchList)
@@ -579,7 +579,7 @@ func TestZeroWeights(t *testing.T) {
 func TestSingleEdge(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 5, Node2: 10, Weight: 100},
+		{Node1: 5, Node2: 10, Weight: NewWeight(100)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println("Single edge:", weightMatchList)
@@ -593,9 +593,9 @@ func TestSingleEdge(t *testing.T) {
 func TestLargeWeights(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 0, Node2: 1, Weight: 1000000},
-		{Node1: 1, Node2: 2, Weight: 2000000},
-		{Node1: 0, Node2: 2, Weight: 1500000},
+		{Node1: 0, Node2: 1, Weight: NewWeight(1000000)},
+		{Node1: 1, Node2: 2, Weight: NewWeight(2000000)},
+		{Node1: 0, Node2: 2, Weight: NewWeight(1500000)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println("Large weights:", weightMatchList)
@@ -610,11 +610,11 @@ func TestLargeWeights(t *testing.T) {
 func TestPath(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 0, Node2: 1, Weight: 10},
-		{Node1: 1, Node2: 2, Weight: 20},
-		{Node1: 2, Node2: 3, Weight: 15},
-		{Node1: 3, Node2: 4, Weight: 25},
-		{Node1: 4, Node2: 5, Weight: 12},
+		{Node1: 0, Node2: 1, Weight: NewWeight(10)},
+		{Node1: 1, Node2: 2, Weight: NewWeight(20)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(15)},
+		{Node1: 3, Node2: 4, Weight: NewWeight(25)},
+		{Node1: 4, Node2: 5, Weight: NewWeight(12)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println("Path:", weightMatchList)
@@ -629,9 +629,9 @@ func TestPath(t *testing.T) {
 func TestMaxCardinalityVsMaxWeight(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 0, Node2: 1, Weight: 100}, // Very large weight
-		{Node1: 2, Node2: 3, Weight: 1},   // Small weight
-		{Node1: 4, Node2: 5, Weight: 1},   // Small weight
+		{Node1: 0, Node2: 1, Weight: NewWeight(100)}, // Very large weight
+		{Node1: 2, Node2: 3, Weight: NewWeight(1)},   // Small weight
+		{Node1: 4, Node2: 5, Weight: NewWeight(1)},   // Small weight
 	}
 
 	// Maximum weight
@@ -655,15 +655,15 @@ func TestMaxCardinalityVsMaxWeight(t *testing.T) {
 func TestComplexBlossom(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 0, Node2: 1, Weight: 50},
-		{Node1: 1, Node2: 2, Weight: 60},
-		{Node1: 2, Node2: 0, Weight: 55},
-		{Node1: 0, Node2: 3, Weight: 40},
-		{Node1: 1, Node2: 4, Weight: 45},
-		{Node1: 2, Node2: 5, Weight: 35},
-		{Node1: 3, Node2: 6, Weight: 30},
-		{Node1: 4, Node2: 7, Weight: 25},
-		{Node1: 5, Node2: 8, Weight: 20},
+		{Node1: 0, Node2: 1, Weight: NewWeight(50)},
+		{Node1: 1, Node2: 2, Weight: NewWeight(60)},
+		{Node1: 2, Node2: 0, Weight: NewWeight(55)},
+		{Node1: 0, Node2: 3, Weight: NewWeight(40)},
+		{Node1: 1, Node2: 4, Weight: NewWeight(45)},
+		{Node1: 2, Node2: 5, Weight: NewWeight(35)},
+		{Node1: 3, Node2: 6, Weight: NewWeight(30)},
+		{Node1: 4, Node2: 7, Weight: NewWeight(25)},
+		{Node1: 5, Node2: 8, Weight: NewWeight(20)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println("Complex blossom:", weightMatchList)
@@ -680,12 +680,12 @@ func TestComplexBlossom(t *testing.T) {
 func TestMixedPositiveNegative(t *testing.T) {
 	matcher := NewMaximumWeightedMatching()
 	edges := []GraphEdge{
-		{Node1: 0, Node2: 1, Weight: 10},
-		{Node1: 1, Node2: 2, Weight: -5},
-		{Node1: 2, Node2: 3, Weight: 15},
-		{Node1: 0, Node2: 3, Weight: 8},
-		{Node1: 0, Node2: 2, Weight: -3},
-		{Node1: 1, Node2: 3, Weight: 12},
+		{Node1: 0, Node2: 1, Weight: NewWeight(10)},
+		{Node1: 1, Node2: 2, Weight: NewWeight(-5)},
+		{Node1: 2, Node2: 3, Weight: NewWeight(15)},
+		{Node1: 0, Node2: 3, Weight: NewWeight(8)},
+		{Node1: 0, Node2: 2, Weight: NewWeight(-3)},
+		{Node1: 1, Node2: 3, Weight: NewWeight(12)},
 	}
 	weightMatchList := maxWeightMatchingList(matcher, edges, false)
 	fmt.Println("Mixed positive negative:", weightMatchList)

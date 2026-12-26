@@ -67,7 +67,7 @@ func TestSuboptimalRegression(t *testing.T) {
 	for i := 0; i < n; i++ {
 		for j := i + 1; j < n; j++ {
 			w[i][j] = weights[k]
-			edges = append(edges, GraphEdge{Node1: int64(i), Node2: int64(j), Weight: weights[k]})
+			edges = append(edges, GraphEdge{Node1: int64(i), Node2: int64(j), Weight: NewWeight(weights[k])})
 			k++
 		}
 	}
@@ -97,7 +97,7 @@ func TestRandomGraphsOptimal(t *testing.T) {
 				if rng.Float64() < density {
 					x := int64(1 + rng.IntN(maxW))
 					w[i][j] = x
-					edges = append(edges, GraphEdge{Node1: int64(i), Node2: int64(j), Weight: x})
+					edges = append(edges, GraphEdge{Node1: int64(i), Node2: int64(j), Weight: NewWeight(x)})
 				}
 			}
 		}

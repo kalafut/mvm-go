@@ -9,7 +9,7 @@ import (
 type GraphEdge struct {
 	Node1  int64
 	Node2  int64
-	Weight int64
+	Weight Weight
 }
 
 // Pair represents a pair of connected nodes
@@ -100,14 +100,11 @@ func (mwm *MaximumWeightedMatching) maxWeightMatchingInternal(edges []GraphEdge,
 	}
 
 	// Find the maximum weight
-	maxweight := int64(0)
+	maxweight := Weight{}
 	for _, edge := range edges {
-		if edge.Weight > maxweight {
+		if maxweight.Less(edge.Weight) {
 			maxweight = edge.Weight
 		}
-	}
-	if maxweight < 0 {
-		maxweight = 0
 	}
 
 	// Create list of edge endpoints
@@ -182,20 +179,21 @@ func (mwm *MaximumWeightedMatching) maxWeightMatchingInternal(edges []GraphEdge,
 		unusedblossoms = append(unusedblossoms, i)
 	}
 
-	dualvar := make([]int64, nvertex*2)
+	dualvar := make([]Weight, nvertex*2)
 	for i := 0; i < nvertex; i++ {
 		dualvar[i] = maxweight
 	}
 	for i := nvertex; i < nvertex*2; i++ {
-		dualvar[i] = 0
+		dualvar[i] = Weight{}
 	}
 
 	allowedge := make([]bool, nedges)
 	queue := make([]int, 0)
 
 	// Helper functions
-	slack := func(k int) int64 {
-		return dualvar[edges[k].Node1] + dualvar[edges[k].Node2] - 2*edges[k].Weight
+	slack := func(k int) Weight {
+		e := &edges[k]
+		return dualvar[e.Node1].Add(dualvar[e.Node2]).Sub(e.Weight.Add(e.Weight))
 	}
 
 	var blossomLeaves func(b int) []int
@@ -385,7 +383,7 @@ func (mwm *MaximumWeightedMatching) maxWeightMatchingInternal(edges []GraphEdge,
 		label[b] = 1
 		labelend[b] = labelend[bb]
 		//Set dual variable to zero.
-		dualvar[b] = 0
+		dualvar[b] = Weight{}
 
 		//Relabel vertices.
 		for _, vIns := range blossomLeaves(b) {
@@ -426,7 +424,7 @@ func (mwm *MaximumWeightedMatching) maxWeightMatchingInternal(edges []GraphEdge,
 						i, j = j, i
 					}
 					bj := inblossom[j]
-					if bj != b && label[bj] == 1 && (bestedgeto[bj] == -1 || slack(intNbList) < slack(bestedgeto[bj])) {
+					if bj != b && label[bj] == 1 && (bestedgeto[bj] == -1 || slack(intNbList).Less(slack(bestedgeto[bj]))) {
 						bestedgeto[bj] = intNbList
 					}
 				}
@@ -444,7 +442,7 @@ func (mwm *MaximumWeightedMatching) maxWeightMatchingInternal(edges []GraphEdge,
 		bestedge[b] = -1
 
 		for _, it := range blossombestedges[b] {
-			if bestedge[b] == -1 || slack(it) < slack(bestedge[b]) {
+			if bestedge[b] == -1 || slack(it).Less(slack(bestedge[b])) {
 				bestedge[b] = it
 			}
 		}
@@ -463,7 +461,7 @@ func (mwm *MaximumWeightedMatching) maxWeightMatchingInternal(edges []GraphEdge,
 			blossomparent[s] = -1
 			if s < nvertex {
 				inblossom[s] = s
-			} else if endstage && dualvar[s] == 0 {
+			} else if endstage && dualvar[s] == (Weight{}) {
 				expandBlossom(s, endstage)
 			} else {
 				leaves := blossomLeaves(s)
@@ -755,10 +753,10 @@ func (mwm *MaximumWeightedMatching) maxWeightMatchingInternal(edges []GraphEdge,
 							continue
 						}
 
-						var kslack int64
+						var kslack Weight
 						if !allowedge[k] {
 							kslack = slack(k)
-							if kslack <= 0 {
+							if !(Weight{}).Less(kslack) {
 								allowedge[k] = true
 							}
 						}
@@ -784,11 +782,11 @@ func (mwm *MaximumWeightedMatching) maxWeightMatchingInternal(edges []GraphEdge,
 							}
 						} else if label[inblossom[w]] == 1 {
 							b := inblossom[v]
-							if bestedge[b] == -1 || kslack < slack(bestedge[b]) {
+							if bestedge[b] == -1 || kslack.Less(slack(bestedge[b])) {
 								bestedge[b] = k
 							}
 						} else if label[w] == 0 {
-							if bestedge[w] == -1 || kslack < slack(bestedge[w]) {
+							if bestedge[w] == -1 || kslack.Less(slack(bestedge[w])) {
 								bestedge[w] = k
 							}
 						}
@@ -805,15 +803,15 @@ func (mwm *MaximumWeightedMatching) maxWeightMatchingInternal(edges []GraphEdge,
 
 				// Calculate delta
 				deltatype := -1
-				delta := int64(0)
+				delta := Weight{}
 				deltaedge := 0
 				deltablossom := 0
 
 				if !maxCardinality {
 					deltatype = 1
-					delta = math.MaxInt64
+					delta = maxValue
 					for v := 0; v < nvertex; v++ {
-						if dualvar[v] < delta {
+						if dualvar[v].Less(delta) {
 							delta = dualvar[v]
 						}
 					}
@@ -823,7 +821,7 @@ func (mwm *MaximumWeightedMatching) maxWeightMatchingInternal(edges []GraphEdge,
 				for v := 0; v < nvertex; v++ {
 					if label[inblossom[v]] == 0 && bestedge[v] != -1 {
 						d := slack(bestedge[v])
-						if deltatype == -1 || d < delta {
+						if deltatype == -1 || d.Less(delta) {
 							delta = d
 							deltatype = 2
 							deltaedge = bestedge[v]
@@ -835,11 +833,11 @@ func (mwm *MaximumWeightedMatching) maxWeightMatchingInternal(edges []GraphEdge,
 				for b := 0; b < nvertex*2; b++ {
 					if blossomparent[b] == -1 && label[b] == 1 && bestedge[b] != -1 {
 						kslack := slack(bestedge[b])
-						if !(kslack%2 == 0) {
+						if !(kslack.Lo&1 == 0) {
 							panic("assertion failed")
 						}
-						d := kslack / 2
-						if deltatype == -1 || d < delta {
+						d := kslack.half()
+						if deltatype == -1 || d.Less(delta) {
 							delta = d
 							deltatype = 3
 							deltaedge = bestedge[b]
@@ -849,7 +847,7 @@ func (mwm *MaximumWeightedMatching) maxWeightMatchingInternal(edges []GraphEdge,
 
 				// Delta type 4
 				for b := nvertex; b < nvertex*2; b++ {
-					if blossombase[b] >= 0 && blossomparent[b] == -1 && label[b] == 2 && (deltatype == -1 || dualvar[b] < delta) {
+					if blossombase[b] >= 0 && blossomparent[b] == -1 && label[b] == 2 && (deltatype == -1 || dualvar[b].Less(delta)) {
 						delta = dualvar[b]
 						deltatype = 4
 						deltablossom = b
@@ -863,38 +861,38 @@ func (mwm *MaximumWeightedMatching) maxWeightMatchingInternal(edges []GraphEdge,
 					// No further improvement possible: delta is
 					// max(0, min(dualvar)) over the vertices.
 					deltatype = 1
-					delta = math.MaxInt64
+					delta = maxValue
 					for v := 0; v < nvertex; v++ {
-						if dualvar[v] < delta {
+						if dualvar[v].Less(delta) {
 							delta = dualvar[v]
 						}
 					}
-					if delta < 0 {
-						delta = 0
+					if delta.Hi < 0 {
+						delta = Weight{}
 					}
 				}
 
 				// Update dual variables
 				for v := 0; v < nvertex; v++ {
 					if label[inblossom[v]] == 1 {
-						dualvar[v] -= delta
+						dualvar[v] = dualvar[v].Sub(delta)
 					} else if label[inblossom[v]] == 2 {
-						dualvar[v] += delta
+						dualvar[v] = dualvar[v].Add(delta)
 					}
 				}
 
 				for b := nvertex; b < nvertex*2; b++ {
 					if blossombase[b] >= 0 && blossomparent[b] == -1 {
 						if label[b] == 1 {
-							dualvar[b] += delta
+							dualvar[b] = dualvar[b].Add(delta)
 						} else if label[b] == 2 {
-							dualvar[b] -= delta
+							dualvar[b] = dualvar[b].Sub(delta)
 						}
 					}
 				}
 
 				if mwm.DebugMode {
-					fmt.Printf("DEBUG: delta%d=%d.000000\n", deltatype, delta)
+					fmt.Printf("DEBUG: delta%d=%v\n", deltatype, delta)
 				}
 
 				// Perform action based on delta type
@@ -931,7 +929,7 @@ func (mwm *MaximumWeightedMatching) maxWeightMatchingInternal(edges []GraphEdge,
 
 			// Expand blossoms with zero dual variable
 			for b := nvertex; b < nvertex*2; b++ {
-				if blossomparent[b] == -1 && blossombase[b] >= 0 && label[b] == 1 && dualvar[b] == 0 {
+				if blossomparent[b] == -1 && blossombase[b] >= 0 && label[b] == 1 && dualvar[b] == (Weight{}) {
 					expandBlossom(b, true)
 				}
 			}
